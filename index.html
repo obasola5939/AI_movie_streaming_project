@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStream | Movie Streaming Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo animate__animated animate__fadeInLeft">
+                <i class="fas fa-film"></i>
+                <span>Cine<span class="logo-highlight">Stream</span></span>
+            </a>
+            
+            <div class="search-bar animate__animated animate__fadeInDown">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search movies...">
+                <button id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+            
+            <div class="nav-links animate__animated animate__fadeInRight">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="#movies" class="nav-link"><i class="fas fa-play-circle"></i> Movies</a>
+                <a href="#premium" class="nav-link premium-link"><i class="fas fa-crown"></i> Premium</a>
+                <div class="user-menu" id="userMenu">
+                    <button class="user-btn">
+                        <i class="fas fa-user"></i>
+                        <span id="username">Guest</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="#" id="registerBtn"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="#" id="uploadBtn" class="hidden"><i class="fas fa-upload"></i> Upload</a>
+                        <a href="#" id="profileBtn" class="hidden"><i class="fas fa-user-circle"></i> Profile</a>
+                        <a href="#" id="logoutBtn" class="hidden"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content animate__animated">
+            <span class="close-modal">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <form id="registerForm" class="auth-form">
+                <h2>Join CineStream</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="registerUsername" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="registerEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="registerPassword" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" required placeholder="Confirm password">
+                </div>
+                <button type="submit" class="auth-submit-btn">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content upload-modal animate__animated">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-upload"></i> Upload Movie</h2>
+            <form id="uploadForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-film"></i> Movie Title</label>
+                        <input type="text" id="movieTitle" required placeholder="Enter movie title">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Release Year</label>
+                        <input type="number" id="movieYear" required min="1900" max="2024" placeholder="2024">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="movieDescription" required rows="3" placeholder="Enter movie description"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-tags"></i> Genre</label>
+                        <select id="movieGenre" multiple>
+                            <option value="action">Action</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="horror">Horror</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="romance">Romance</option>
+                            <option value="thriller">Thriller</option>
+                            <option value="documentary">Documentary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Duration (minutes)</label>
+                        <input type="number" id="movieDuration" required min="1" placeholder="120">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Director</label>
+                    <input type="text" id="movieDirector" required placeholder="Director name">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Cast (comma separated)</label>
+                    <input type="text" id="movieCast" placeholder="Actor 1, Actor 2, Actor 3">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-video"></i> Video File</label>
+                    <input type="file" id="movieVideo" accept="video/*" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> Thumbnail Image</label>
+                    <input type="file" id="movieThumbnail" accept="image/*" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="movieIsPremium">
+                    <label for="movieIsPremium">
+                        <i class="fas fa-crown"></i> Premium Content (Only for premium users)
+                    </label>
+                </div>
+                
+                <button type="submit" class="upload-submit-btn">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Movie
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section animate__animated animate__fadeIn" id="home">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 class="hero-title animate__animated animate__fadeInUp">
+                    Unlimited Movies, TV Shows & More
+                </h1>
+                <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+                    Watch anywhere. Stream anytime. Premium experience for everyone.
+                </p>
+                <div class="hero-btns animate__animated animate__fadeInUp animate__delay-2s">
+                    <button class="hero-btn primary" id="startWatching">
+                        <i class="fas fa-play"></i> Start Watching Free
+                    </button>
+                    <button class="hero-btn secondary" id="goPremium">
+                        <i class="fas fa-crown"></i> Go Premium
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All Movies</button>
+                    <button class="filter-btn" data-filter="free">Free</button>
+                    <button class="filter-btn" data-filter="premium">Premium</button>
+                    <select class="genre-select" id="genreFilter">
+                        <option value="all">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="horror">Horror</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                    </select>
+                    <button class="sort-btn" id="sortBy">
+                        <i class="fas fa-sort"></i> Sort By
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movies Grid -->
+        <section class="movies-section" id="movies">
+            <div class="container">
+                <h2 class="section-title">Featured Movies</h2>
+                <div class="movies-grid" id="moviesGrid">
+                    <!-- Movies will be loaded here -->
+                </div>
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium Section -->
+        <section class="premium-section" id="premium">
+            <div class="container">
+                <div class="premium-card animate__animated">
+                    <div class="premium-content">
+                        <h2><i class="fas fa-crown"></i> Upgrade to Premium</h2>
+                        <p>Unlock exclusive content, ad-free streaming, and premium features</p>
+                        <ul class="premium-features">
+                            <li><i class="fas fa-check"></i> Access to Premium Movies</li>
+                            <li><i class="fas fa-check"></i> Ad-Free Streaming</li>
+                            <li><i class="fas fa-check"></i> 4K Ultra HD Quality</li>
+                            <li><i class="fas fa-check"></i> Multiple Device Streaming</li>
+                            <li><i class="fas fa-check"></i> Early Access to New Releases</li>
+                        </ul>
+                        <div class="pricing">
+                            <div class="price-card">
+                                <h3>Monthly</h3>
+                                <div class="price">$9.99<span>/month</span></div>
+                                <button class="subscribe-btn" data-plan="monthly">Subscribe</button>
+                            </div>
+                            <div class="price-card featured">
+                                <div class="badge">Most Popular</div>
+                                <h3>Yearly</h3>
+                                <div class="price">$99.99<span>/year</span></div>
+                                <div class="savings">Save 16%</div>
+                                <button class="subscribe-btn" data-plan="yearly">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Player Modal -->
+    <div class="player-modal" id="playerModal">
+        <div class="player-content">
+            <div class="player-header">
+                <h3 id="playerTitle"></h3>
+                <span class="close-player">&times;</span>
+            </div>
+            <div class="player-body">
+                <video id="moviePlayer" controls>
+                    Your browser does not support the video tag.
+                </video>
+                <div class="player-info">
+                    <div class="movie-meta">
+                        <span id="playerYear"></span>
+                        <span id="playerDuration"></span>
+                        <span id="playerRating"></span>
+                        <span class="premium-badge" id="playerPremiumBadge"></span>
+                    </div>
+                    <p id="playerDescription"></p>
+                    <div class="player-actions">
+                        <button class="action-btn favorite-btn" id="favoriteBtn">
+                            <i class="far fa-heart"></i> Add to Favorites
+                        </button>
+                        <button class="action-btn share-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-film"></i> CineStream</h3>
+                    <p>Your ultimate movie streaming destination. Watch anytime, anywhere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#movies">Movies</a>
+                    <a href="#premium">Premium</a>
+                    <a href="#">About Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CineStream. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

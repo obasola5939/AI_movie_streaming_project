@@ -1,0 +1,11 @@
+movie-streaming-app/
+├── index.html
+├── style.css
+├── script.js
+├── server.js
+├── package.json
+├── uploads/
+├── public/
+│   ├── images/
+│   └── thumbnails/
+└── README.md
